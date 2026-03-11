@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Mark Denin A - Data Analyst &amp; AI Engineer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;700;800&display=swap" rel="stylesheet"/>
+  <style>
+    :root{
+      --cyan:#00f2ea;--red:#ff0050;--bg:#080a12;
+      --card:rgba(255,255,255,0.04);--border:rgba(255,255,255,0.09);
+      --text:#e8eaf0;--muted:#5a5f7a;
+    }
+    *,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+    html{font-size:16px;scroll-behavior:smooth;}
+    body{background:var(--bg);color:var(--text);font-family:'Space Mono',monospace;overflow-x:hidden;cursor:none;}
+
+    /* SCROLLBAR */
+    ::-webkit-scrollbar{width:4px;}
+    ::-webkit-scrollbar-track{background:var(--bg);}
+    ::-webkit-scrollbar-thumb{background:var(--cyan);}
+
+    /* CURSOR */
+    #cur{position:fixed;width:10px;height:10px;background:var(--cyan);border-radius:50%;pointer-events:none;z-index:9999;mix-blend-mode:screen;top:-20px;left:-20px;}
+    #ring{position:fixed;width:36px;height:36px;border:1px solid rgba(0,242,234,0.4);border-radius:50%;pointer-events:none;z-index:9998;top:-30px;left:-30px;transition:width .18s,height .18s;}
+
+    /* CANVAS */
+    #bgc{position:fixed;inset:0;z-index:0;opacity:.28;pointer-events:none;}
+
+    /* NAV */
+    nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:16px 48px;background:rgba(8,10,18,.92);backdrop-filter:blur(18px);border-bottom:1px solid var(--border);}
+    .logo{font-family:'Syne',sans-serif;font-weight:800;font-size:1.1rem;color:var(--text);text-decoration:none;cursor:none;}
+    .logo span{color:var(--cyan);}
+    .nav-links{display:flex;gap:28px;list-style:none;}
+    .nav-links a{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);text-decoration:none;cursor:none;transition:color .2s;position:relative;padding-bottom:4px;}
+    .nav-links a::after{content:'';position:absolute;bottom:0;left:0;right:0;height:1px;background:var(--cyan);transform:scaleX(0);transition:transform .2s;}
+    .nav-links a:hover,.nav-links a.active{color:var(--cyan);}
+    .nav-links a.active::after{transform:scaleX(1);}
+
+    /* WRAP */
+    .wrap{max-width:1020px;margin:0 auto;padding:0 40px;}
+
+    /* ANIMATIONS */
+    @keyframes fadeUp{from{opacity:0;transform:translateY(20px);}to{opacity:1;transform:translateY(0);}}
+    @keyframes barGrow{from{transform:scaleX(0);}to{transform:scaleX(1);}}
+
+    /* ── HOME ── */
+    #home{min-height:100vh;display:flex;align-items:center;position:relative;z-index:1;}
+    .hero-inner{max-width:1020px;margin:0 auto;padding:0 40px;width:100%;}
+    .hero-tag{font-size:.72rem;letter-spacing:.22em;color:var(--red);text-transform:uppercase;margin-bottom:20px;opacity:0;animation:fadeUp .6s .1s forwards;}
+    .hero-name{font-family:'Syne',sans-serif;font-size:clamp(3rem,8vw,6.5rem);font-weight:800;line-height:1;letter-spacing:-.02em;margin-bottom:10px;opacity:0;animation:fadeUp .6s .25s forwards;}
+    .hero-name .ac{color:var(--cyan);text-shadow:0 0 32px rgba(0,242,234,.35);}
+    .hero-role{font-family:'Syne',sans-serif;font-size:clamp(.95rem,2vw,1.5rem);color:var(--muted);font-weight:400;margin-bottom:28px;opacity:0;animation:fadeUp .6s .4s forwards;}
+    .hero-desc{max-width:460px;line-height:1.85;color:#7a7f9a;font-size:.86rem;margin-bottom:44px;opacity:0;animation:fadeUp .6s .55s forwards;}
+    .hero-btns{display:flex;gap:14px;flex-wrap:wrap;opacity:0;animation:fadeUp .6s .7s forwards;}
+    .hero-stats{position:absolute;right:48px;bottom:60px;display:flex;flex-direction:column;gap:28px;opacity:0;animation:fadeUp .6s .9s forwards;}
+    .stat-n{font-family:'Syne',sans-serif;font-size:2rem;font-weight:800;color:var(--cyan);line-height:1;}
+    .stat-l{font-size:.65rem;color:var(--muted);letter-spacing:.1em;text-transform:uppercase;margin-top:2px;}
+
+    .btn-p{padding:13px 30px;background:var(--cyan);color:#000;font-family:'Space Mono',monospace;font-weight:700;font-size:.76rem;letter-spacing:.1em;text-transform:uppercase;border:none;cursor:none;text-decoration:none;display:inline-block;transition:box-shadow .2s,transform .2s;}
+    .btn-p:hover{box-shadow:0 0 28px rgba(0,242,234,.5);transform:translateY(-2px);}
+    .btn-o{padding:13px 30px;background:transparent;color:var(--text);font-family:'Space Mono',monospace;font-weight:700;font-size:.76rem;letter-spacing:.1em;text-transform:uppercase;border:1px solid var(--border);cursor:none;text-decoration:none;display:inline-block;transition:border-color .2s,color .2s;}
+    .btn-o:hover{border-color:var(--cyan);color:var(--cyan);}
+
+    /* ── SECTIONS ── */
+    .section{padding:100px 0;position:relative;z-index:1;border-top:1px solid var(--border);}
+    .ph{padding-bottom:44px;margin-bottom:56px;border-bottom:1px solid var(--border);}
+    .ph-eye{font-size:.68rem;letter-spacing:.26em;color:var(--red);text-transform:uppercase;margin-bottom:10px;}
+    .ph-title{font-family:'Syne',sans-serif;font-size:clamp(2rem,5vw,3.2rem);font-weight:800;line-height:1;}
+    .ph-title span{color:var(--cyan);}
+
+    /* SCROLL REVEAL */
+    .reveal{opacity:0;transform:translateY(24px);transition:opacity .6s ease,transform .6s ease;}
+    .reveal.visible{opacity:1;transform:translateY(0);}
+
+    /* ABOUT */
+    .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;margin-bottom:64px;}
+    .bio p{font-size:.87rem;line-height:1.9;color:#8a8fa8;margin-bottom:18px;}
+    .bio p strong{color:var(--text);}
+    .facts{display:flex;flex-direction:column;gap:14px;}
+    .fact{display:flex;gap:16px;padding:18px 20px;border:1px solid var(--border);background:var(--card);transition:border-color .2s;}
+    .fact:hover{border-color:var(--cyan);}
+    .fact-ico{font-size:1.4rem;flex-shrink:0;}
+    .fact-lbl{font-size:.63rem;letter-spacing:.2em;color:var(--muted);text-transform:uppercase;margin-bottom:3px;}
+    .fact-val{font-family:'Syne',sans-serif;font-size:.95rem;font-weight:700;}
+    .blk{padding-top:48px;border-top:1px solid var(--border);}
+    .blk-title{font-family:'Syne',sans-serif;font-size:1.25rem;font-weight:800;margin-bottom:24px;display:flex;align-items:center;gap:12px;}
+    .blk-title::after{content:'';flex:1;height:1px;background:var(--border);}
+    .edu-card{display:flex;gap:20px;padding:22px 24px;border:1px solid var(--border);background:var(--card);margin-bottom:12px;transition:border-color .2s;}
+    .edu-card:hover{border-color:var(--cyan);}
+    .edu-yr{font-size:.68rem;color:var(--muted);min-width:80px;padding-top:3px;flex-shrink:0;}
+    .edu-nm{font-family:'Syne',sans-serif;font-weight:700;font-size:.95rem;margin-bottom:4px;}
+    .edu-dt{font-size:.8rem;color:var(--muted);line-height:1.6;}
+
+    /* SKILLS */
+    .skill-cat{margin-bottom:48px;padding-bottom:48px;border-bottom:1px solid var(--border);}
+    .skill-cat:last-child{border-bottom:none;padding-bottom:0;}
+    .skill-cat-lbl{font-size:.68rem;letter-spacing:.24em;color:var(--cyan);text-transform:uppercase;margin-bottom:20px;}
+    .skills-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px;}
+    .sk{padding:14px 18px;border:1px solid var(--border);background:var(--card);transition:border-color .2s,transform .2s;}
+    .sk:hover{border-color:var(--cyan);transform:translateX(4px);}
+    .sk-name{font-size:.82rem;font-weight:700;margin-bottom:8px;}
+    .sk-bar{height:2px;background:rgba(255,255,255,.07);overflow:hidden;}
+    .sk-fill{height:100%;background:linear-gradient(90deg,var(--cyan),var(--red));transform:scaleX(0);transform-origin:left;transition:transform 1s ease;}
+    .sk-fill.grow{transform:scaleX(1);}
+
+    /* PROJECTS */
+    .gh-banner{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:28px 32px;border:1px solid var(--border);background:var(--card);margin-bottom:40px;flex-wrap:wrap;}
+    .gh-t{font-family:'Syne',sans-serif;font-weight:800;font-size:1rem;margin-bottom:4px;}
+    .gh-s{font-size:.8rem;color:var(--muted);}
+    .proj-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:18px;}
+    .proj-card{border:1px solid var(--border);background:var(--card);padding:26px;transition:border-color .2s,transform .2s;position:relative;overflow:hidden;}
+    .proj-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--cyan),var(--red));transform:scaleX(0);transform-origin:left;transition:transform .3s;}
+    .proj-card:hover{border-color:rgba(0,242,234,.3);transform:translateY(-4px);}
+    .proj-card:hover::before{transform:scaleX(1);}
+    .proj-num{font-size:.62rem;letter-spacing:.2em;color:var(--muted);margin-bottom:14px;}
+    .proj-name{font-family:'Syne',sans-serif;font-size:1.05rem;font-weight:800;margin-bottom:10px;line-height:1.25;}
+    .proj-desc{font-size:.8rem;line-height:1.8;color:#7a7f9a;margin-bottom:18px;}
+    .proj-tech{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:20px;}
+    .tech-b{font-size:.65rem;padding:3px 9px;border:1px solid rgba(0,242,234,.22);color:var(--cyan);background:rgba(0,242,234,.05);}
+    .proj-links{display:flex;gap:10px;}
+    .pl{font-size:.68rem;text-transform:uppercase;color:var(--muted);text-decoration:none;padding:6px 13px;border:1px solid var(--border);transition:color .2s,border-color .2s;cursor:none;}
+    .pl:hover{color:var(--cyan);border-color:var(--cyan);}
+    .pl.pri{border-color:rgba(0,242,234,.3);color:var(--cyan);}
+
+    /* RESUME */
+    .res-layout{display:grid;grid-template-columns:1fr 300px;gap:36px;}
+    .res-sec{margin-bottom:40px;}
+    .res-sec-title{font-size:.75rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--cyan);margin-bottom:16px;padding-bottom:8px;border-bottom:1px solid var(--border);}
+    .exp-item{padding:18px 20px;border:1px solid var(--border);background:var(--card);margin-bottom:12px;}
+    .exp-co{font-family:'Syne',sans-serif;font-weight:700;font-size:.95rem;margin-bottom:3px;}
+    .exp-role{font-size:.76rem;color:var(--muted);margin-bottom:10px;}
+    .exp-ul{padding-left:16px;}
+    .exp-ul li{font-size:.8rem;color:#7a7f9a;line-height:1.75;margin-bottom:3px;}
+    .sb-card{border:1px solid var(--border);background:var(--card);padding:20px;margin-bottom:16px;}
+    .sb-title{font-size:.65rem;letter-spacing:.2em;color:var(--cyan);text-transform:uppercase;margin-bottom:14px;}
+    .sb-tag{display:inline-block;font-size:.7rem;padding:3px 9px;border:1px solid var(--border);margin:3px;color:var(--text);}
+    .dl-btn{display:block;width:100%;text-align:center;padding:14px;background:var(--cyan);color:#000;font-family:'Space Mono',monospace;font-weight:700;font-size:.76rem;letter-spacing:.1em;text-transform:uppercase;text-decoration:none;margin-bottom:16px;cursor:none;transition:box-shadow .2s;border:none;}
+    .dl-btn:hover{box-shadow:0 0 22px rgba(0,242,234,.45);}
+
+    /* CONTACT */
+    .contact-layout{display:grid;grid-template-columns:1fr 1fr;gap:56px;}
+    .contact-intro p{font-size:.85rem;line-height:1.9;color:#7a7f9a;margin-bottom:32px;}
+    .contact-list{display:flex;flex-direction:column;gap:12px;}
+    .ci{display:flex;align-items:center;gap:14px;padding:16px 18px;border:1px solid var(--border);background:var(--card);text-decoration:none;color:var(--text);transition:border-color .2s,transform .2s;cursor:none;}
+    .ci:hover{border-color:var(--cyan);transform:translateX(5px);}
+    .ci-ico{font-size:1.2rem;flex-shrink:0;}
+    .ci-lbl{font-size:.6rem;letter-spacing:.18em;color:var(--muted);text-transform:uppercase;margin-bottom:2px;}
+    .ci-val{font-size:.84rem;}
+    .cf{display:flex;flex-direction:column;gap:14px;}
+    .fg{display:flex;flex-direction:column;gap:5px;}
+    .fl{font-size:.64rem;letter-spacing:.16em;color:var(--muted);text-transform:uppercase;}
+    .fi-inp,.fi-ta{background:var(--card);border:1px solid var(--border);color:var(--text);font-family:'Space Mono',monospace;font-size:.83rem;padding:11px 14px;outline:none;transition:border-color .2s;resize:none;width:100%;}
+    .fi-inp:focus,.fi-ta:focus{border-color:var(--cyan);}
+    .fi-ta{height:110px;}
+
+    /* FOOTER */
+    footer{text-align:center;padding:40px;border-top:1px solid var(--border);font-size:.7rem;color:var(--muted);letter-spacing:.1em;position:relative;z-index:1;}
+
+    /* TOAST */
+    #toast{position:fixed;bottom:32px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--cyan);color:#000;font-family:'Space Mono',monospace;font-weight:700;font-size:.78rem;padding:12px 28px;opacity:0;pointer-events:none;z-index:9000;transition:opacity .3s,transform .3s;white-space:nowrap;}
+    #toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+
+    /* RESPONSIVE */
+    @media(max-width:768px){
+      nav{padding:14px 18px;}
+      .nav-links{gap:14px;}
+      .nav-links a{font-size:.62rem;}
+      .wrap{padding:0 18px;}
+      .hero-inner{padding:0 18px;}
+      .hero-stats{display:none;}
+      .about-grid,.res-layout,.contact-layout{grid-template-columns:1fr;gap:28px;}
+    }
+  </style>
+</head>
+<body>
+
+<div id="cur"></div>
+<div id="ring"></div>
+<canvas id="bgc"></canvas>
+<div id="toast"></div>
+
+<!-- NAV -->
+<nav>
+  <a class="logo" href="#home">MD<span>.</span></a>
+  <ul class="nav-links">
+    <li><a href="#home"     data-s="home">Home</a></li>
+    <li><a href="#about"    data-s="about">About</a></li>
+    <li><a href="#skills"   data-s="skills">Skills</a></li>
+    <li><a href="#projects" data-s="projects">Projects</a></li>
+    <li><a href="#resume"   data-s="resume">Resume</a></li>
+    <li><a href="#contact"  data-s="contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HOME -->
+<section id="home">
+  <div class="hero-inner">
+    <p class="hero-tag">// Hello, World</p>
+    <h1 class="hero-name">Mark <span class="ac">Denin A</span></h1>
+    <p class="hero-role">Data Analyst &nbsp;&middot;&nbsp; AI &amp; ML Engineer</p>
+    <p class="hero-desc">Detail-oriented data practitioner specialising in statistical analysis, predictive modelling, and computer vision. Building intelligent systems that translate raw data into real-world decisions.</p>
+    <div class="hero-btns">
+      <a href="#projects" class="btn-p">View Work</a>
+      <a href="#contact"  class="btn-o">Get In Touch</a>
+    </div>
+  </div>
+  <div class="hero-stats">
+    <div><div class="stat-n">3+</div><div class="stat-l">Projects</div></div>
+    <div><div class="stat-n">2</div><div class="stat-l">Internships</div></div>
+    <div><div class="stat-n">7+</div><div class="stat-l">Tech Skills</div></div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" class="section">
+  <div class="wrap">
+    <div class="ph reveal">
+      <p class="ph-eye">// 01 &mdash; About</p>
+      <h2 class="ph-title">Who I <span>Am</span></h2>
+    </div>
+    <div class="about-grid reveal">
+      <div class="bio">
+        <p>I&rsquo;m <strong>Mark Denin A</strong>, a data analyst and AI/ML engineer with a deep interest in building systems that learn. I thrive at the intersection of clean data and powerful models.</p>
+        <p>My work spans <strong>exploratory data analysis</strong>, <strong>deep learning architectures</strong>, and real-world deployment. I believe good ML starts with good data &mdash; and that insight is worthless if it can&rsquo;t be communicated clearly.</p>
+        <p>Currently pursuing a <strong>B.Tech in Artificial Intelligence &amp; Data Science</strong> at Dhirajlal Gandhi College of Technology, I&rsquo;ve applied my skills across industrial defect detection, image classification, and generative visual composition projects.</p>
+        <p>My goal is to join a forward-thinking team where I can architect data solutions and ML systems that move the needle in the real world.</p>
+      </div>
+      <div class="facts">
+        <div class="fact"><div class="fact-ico">&#127891;</div><div><div class="fact-lbl">Degree</div><div class="fact-val">B.Tech &mdash; AI &amp; Data Science</div></div></div>
+        <div class="fact"><div class="fact-ico">&#127979;</div><div><div class="fact-lbl">College</div><div class="fact-val">Dhirajlal Gandhi College of Technology</div></div></div>
+        <div class="fact"><div class="fact-ico">&#128205;</div><div><div class="fact-lbl">Location</div><div class="fact-val">India</div></div></div>
+        <div class="fact"><div class="fact-ico">&#9889;</div><div><div class="fact-lbl">Focus Areas</div><div class="fact-val">CV &middot; Predictive ML &middot; EDA</div></div></div>
+        <div class="fact"><div class="fact-ico">&#128140;</div><div><div class="fact-lbl">Email</div><div class="fact-val">markdenin2k&#64;gmail.com</div></div></div>
+      </div>
+    </div>
+    <div class="blk reveal">
+      <h3 class="blk-title">Education</h3>
+      <div class="edu-card"><div class="edu-yr">2022 &ndash; 2026</div><div><div class="edu-nm">B.Tech &mdash; Artificial Intelligence &amp; Data Science</div><div class="edu-dt">Dhirajlal Gandhi College of Technology &mdash; Final year student.</div></div></div>
+    </div>
+    <div class="blk reveal">
+      <h3 class="blk-title">Areas of Interest</h3>
+      <div class="edu-card"><div class="edu-yr">ML / AI</div><div><div class="edu-nm">Computer Vision &amp; Deep Learning</div><div class="edu-dt">CNN architectures, image classification, object detection, generative image techniques.</div></div></div>
+      <div class="edu-card"><div class="edu-yr">Analytics</div><div><div class="edu-nm">Data Analysis &amp; Statistical Modelling</div><div class="edu-dt">EDA, feature engineering, predictive modelling, business intelligence, data storytelling.</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills" class="section">
+  <div class="wrap">
+    <div class="ph reveal"><p class="ph-eye">// 02 &mdash; Skills</p><h2 class="ph-title">Technical <span>Arsenal</span></h2></div>
+    <div class="skill-cat reveal">
+      <p class="skill-cat-lbl">Programming Languages</p>
+      <div class="skills-grid">
+        <div class="sk"><div class="sk-name">Python</div><div class="sk-bar"><div class="sk-fill" data-w="92"></div></div></div>
+        <div class="sk"><div class="sk-name">SQL</div><div class="sk-bar"><div class="sk-fill" data-w="80"></div></div></div>
+        <div class="sk"><div class="sk-name">JavaScript</div><div class="sk-bar"><div class="sk-fill" data-w="65"></div></div></div>
+      </div>
+    </div>
+    <div class="skill-cat reveal">
+      <p class="skill-cat-lbl">AI / Machine Learning</p>
+      <div class="skills-grid">
+        <div class="sk"><div class="sk-name">Supervised Learning</div><div class="sk-bar"><div class="sk-fill" data-w="85"></div></div></div>
+        <div class="sk"><div class="sk-name">Unsupervised Learning</div><div class="sk-bar"><div class="sk-fill" data-w="75"></div></div></div>
+        <div class="sk"><div class="sk-name">CNN / Deep Learning</div><div class="sk-bar"><div class="sk-fill" data-w="82"></div></div></div>
+        <div class="sk"><div class="sk-name">Computer Vision</div><div class="sk-bar"><div class="sk-fill" data-w="78"></div></div></div>
+      </div>
+    </div>
+    <div class="skill-cat reveal">
+      <p class="skill-cat-lbl">Frameworks &amp; Libraries</p>
+      <div class="skills-grid">
+        <div class="sk"><div class="sk-name">NumPy / Pandas</div><div class="sk-bar"><div class="sk-fill" data-w="90"></div></div></div>
+        <div class="sk"><div class="sk-name">Matplotlib / Seaborn</div><div class="sk-bar"><div class="sk-fill" data-w="85"></div></div></div>
+        <div class="sk"><div class="sk-name">Scikit-learn</div><div class="sk-bar"><div class="sk-fill" data-w="80"></div></div></div>
+        <div class="sk"><div class="sk-name">TensorFlow / Keras</div><div class="sk-bar"><div class="sk-fill" data-w="75"></div></div></div>
+        <div class="sk"><div class="sk-name">ReactJS</div><div class="sk-bar"><div class="sk-fill" data-w="65"></div></div></div>
+        <div class="sk"><div class="sk-name">HTML5 / CSS3</div><div class="sk-bar"><div class="sk-fill" data-w="80"></div></div></div>
+      </div>
+    </div>
+    <div class="skill-cat reveal">
+      <p class="skill-cat-lbl">Databases &amp; Tools</p>
+      <div class="skills-grid">
+        <div class="sk"><div class="sk-name">MySQL</div><div class="sk-bar"><div class="sk-fill" data-w="80"></div></div></div>
+        <div class="sk"><div class="sk-name">PostgreSQL</div><div class="sk-bar"><div class="sk-fill" data-w="72"></div></div></div>
+        <div class="sk"><div class="sk-name">SQLite</div><div class="sk-bar"><div class="sk-fill" data-w="70"></div></div></div>
+        <div class="sk"><div class="sk-name">Git &amp; GitHub</div><div class="sk-bar"><div class="sk-fill" data-w="85"></div></div></div>
+        <div class="sk"><div class="sk-name">VS Code</div><div class="sk-bar"><div class="sk-fill" data-w="90"></div></div></div>
+        <div class="sk"><div class="sk-name">Jupyter Notebook</div><div class="sk-bar"><div class="sk-fill" data-w="90"></div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects" class="section">
+  <div class="wrap">
+    <div class="ph reveal"><p class="ph-eye">// 03 &mdash; Projects</p><h2 class="ph-title">Work &amp; <span>Innovation</span></h2></div>
+    <div class="gh-banner reveal">
+      <div><div class="gh-t">&#x1F419; GitHub Profile</div><div class="gh-s">Browse all repositories, contributions, and open source work.</div></div>
+      <a href="https://github.com/markdenin" target="_blank" rel="noopener" class="btn-o">github.com/markdenin &#8594;</a>
+    </div>
+    <div class="proj-grid reveal">
+      <div class="proj-card">
+        <div class="proj-num">PROJECT 01</div>
+        <h3 class="proj-name">Defective Parts Detection (CNN)</h3>
+        <p class="proj-desc">Leveraged Convolutional Neural Networks to automatically detect defective parts in healthcare products. Identifies structural flaws such as cracks, chips, and deformities with high precision, reducing manual QC overhead.</p>
+        <div class="proj-tech"><span class="tech-b">Python</span><span class="tech-b">CNN</span><span class="tech-b">TensorFlow</span><span class="tech-b">OpenCV</span><span class="tech-b">Matplotlib</span></div>
+        <div class="proj-links"><a href="https://github.com/markdenin" target="_blank" rel="noopener" class="pl pri">GitHub &#8594;</a><a href="https://github.com/markdenin" target="_blank" rel="noopener" class="pl">Live Demo &#8594;</a></div>
+      </div>
+      <div class="proj-card">
+        <div class="proj-num">PROJECT 02</div>
+        <h3 class="proj-name">AI Image Classification</h3>
+        <p class="proj-desc">Developed a Computer Vision pipeline using Deep Learning to analyse pixel patterns and categorise objects with high mathematical confidence. Trained on custom datasets with data augmentation to improve generalisation.</p>
+        <div class="proj-tech"><span class="tech-b">Python</span><span class="tech-b">Deep Learning</span><span class="tech-b">Keras</span><span class="tech-b">NumPy</span><span class="tech-b">Seaborn</span></div>
+        <div class="proj-links"><a href="https://github.com/markdenin" target="_blank" rel="noopener" class="pl pri">GitHub &#8594;</a><a href="https://github.com/markdenin" target="_blank" rel="noopener" class="pl">Live Demo &#8594;</a></div>
+      </div>
+      <div class="proj-card">
+        <div class="proj-num">PROJECT 03</div>
+        <h3 class="proj-name">Generative Reality Manipulation</h3>
+        <p class="proj-desc">Advanced image composition project &mdash; Kawasaki Ninja Integration. Applied perspective matching, shadow synthesis, and lighting correction to seamlessly insert a 2025 Kawasaki ZX-10R into a real-world environment.</p>
+        <div class="proj-tech"><span class="tech-b">Python</span><span class="tech-b">OpenCV</span><span class="tech-b">Generative AI</span><span class="tech-b">Photogrammetry</span></div>
+        <div class="proj-links"><a href="https://github.com/markdenin" target="_blank" rel="noopener" class="pl pri">GitHub &#8594;</a><a href="https://github.com/markdenin" target="_blank" rel="noopener" class="pl">Live Demo &#8594;</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RESUME -->
+<section id="resume" class="section">
+  <div class="wrap">
+    <div class="ph reveal"><p class="ph-eye">// 04 &mdash; Resume</p><h2 class="ph-title">Experience &amp; <span>Background</span></h2></div>
+    <div class="res-layout reveal">
+      <div>
+        <div class="res-sec">
+          <div class="res-sec-title">Work Experience</div>
+          <div class="exp-item">
+            <div class="exp-co">Apex Seekers</div>
+            <div class="exp-role">AI/ML Intern &nbsp;&middot;&nbsp; July 2025 &ndash; September 2025</div>
+            <ul class="exp-ul">
+              <li>Completed 2-month training focused on AI and Machine Learning concepts, algorithms, and model building.</li>
+              <li>Worked on supervised and unsupervised learning projects using Python and Scikit-learn.</li>
+              <li>Hands-on projects involving data preprocessing, model evaluation, and performance tuning.</li>
+            </ul>
+          </div>
+          <div class="exp-item">
+            <div class="exp-co">Imagecon Academy</div>
+            <div class="exp-role">Data Analyst Intern</div>
+            <ul class="exp-ul">
+              <li>Assisted in data collection, cleaning, and preprocessing for machine learning models.</li>
+              <li>Developed predictive models using Python, Pandas, NumPy, and Scikit-learn.</li>
+              <li>Conducted exploratory data analysis (EDA) to derive insights and support business decisions.</li>
+              <li>Built visualisation dashboards using Matplotlib and Seaborn.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="res-sec">
+          <div class="res-sec-title">Education</div>
+          <div class="exp-item">
+            <div class="exp-co">B.Tech &mdash; Artificial Intelligence &amp; Data Science</div>
+            <div class="exp-role">Dhirajlal Gandhi College of Technology &nbsp;&middot;&nbsp; 2022 &ndash; 2026 (Final Year)</div>
+            <ul class="exp-ul">
+              <li>Core modules: Machine Learning, Deep Learning, Statistical Modelling, NLP, Data Structures.</li>
+              <li>Final year project: CNN-based industrial defect detection for healthcare.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="res-sec">
+          <div class="res-sec-title">Certifications</div>
+          <div class="exp-item">
+            <div class="exp-co">Machine Learning Specialisation</div>
+            <div class="exp-role">Coursera / DeepLearning.AI</div>
+            <ul class="exp-ul"><li>Supervised, unsupervised, and reinforcement learning techniques.</li></ul>
+          </div>
+          <div class="exp-item">
+            <div class="exp-co">Python for Data Science</div>
+            <div class="exp-role">Online Certification</div>
+            <ul class="exp-ul"><li>NumPy, Pandas, Matplotlib, and statistical analysis foundations.</li></ul>
+          </div>
+        </div>
+      </div>
+      <div>
+        <button class="dl-btn" onclick="dlResume()">&#11015; Download Resume PDF</button>
+        <div class="sb-card">
+          <div class="sb-title">Core Skills</div>
+          <span class="sb-tag">Python</span><span class="sb-tag">SQL</span><span class="sb-tag">TensorFlow</span>
+          <span class="sb-tag">CNN</span><span class="sb-tag">Pandas</span><span class="sb-tag">Seaborn</span>
+          <span class="sb-tag">ReactJS</span><span class="sb-tag">Git</span><span class="sb-tag">EDA</span><span class="sb-tag">OpenCV</span>
+        </div>
+        <div class="sb-card">
+          <div class="sb-title">Languages</div>
+          <span class="sb-tag">English</span><span class="sb-tag">Tamil</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="section">
+  <div class="wrap">
+    <div class="ph reveal"><p class="ph-eye">// 05 &mdash; Contact</p><h2 class="ph-title">Initialize <span>Connection</span></h2></div>
+    <div class="contact-layout reveal">
+      <div class="contact-intro">
+        <p>Open to internships, full-time data analyst / ML engineer roles, and interesting project collaborations. Drop a message or reach out directly &mdash; I typically respond within 24 hours.</p>
+        <div class="contact-list">
+          <a href="mailto:markdenin2k@gmail.com" class="ci"><div class="ci-ico">&#128140;</div><div><div class="ci-lbl">Email</div><div class="ci-val">markdenin2k&#64;gmail.com</div></div></a>
+          <a href="tel:+918778121768" class="ci"><div class="ci-ico">&#128222;</div><div><div class="ci-lbl">Phone</div><div class="ci-val">+91-8778121768</div></div></a>
+          <a href="https://linkedin.com/in/mark-denin" target="_blank" rel="noopener" class="ci"><div class="ci-ico">&#128279;</div><div><div class="ci-lbl">LinkedIn</div><div class="ci-val">/in/mark-denin</div></div></a>
+          <a href="https://github.com/markdenin" target="_blank" rel="noopener" class="ci"><div class="ci-ico">&#128025;</div><div><div class="ci-lbl">GitHub</div><div class="ci-val">/markdenin</div></div></a>
+        </div>
+      </div>
+      <div class="cf">
+        <div class="fg"><label class="fl" for="cf-name">Your Name</label><input type="text" class="fi-inp" id="cf-name" placeholder="Jane Doe"/></div>
+        <div class="fg"><label class="fl" for="cf-email">Email</label><input type="email" class="fi-inp" id="cf-email" placeholder="jane@example.com"/></div>
+        <div class="fg"><label class="fl" for="cf-subject">Subject</label><input type="text" class="fi-inp" id="cf-subject" placeholder="Job Opportunity / Collaboration"/></div>
+        <div class="fg"><label class="fl" for="cf-msg">Message</label><textarea class="fi-ta" id="cf-msg" placeholder="Tell me what you're working on..."></textarea></div>
+        <button class="btn-p" onclick="sendMsg()">Send Message &#8594;</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer><p>&#169; 2026 Mark Denin A &nbsp;&middot;&nbsp; B.Tech &mdash; AI &amp; Data Science &nbsp;&middot;&nbsp; Built with intention.</p></footer>
+
+<script>
+  /* CURSOR */
+  var cur=document.getElementById('cur'),ring=document.getElementById('ring');
+  var mx=0,my=0,rx=0,ry=0;
+  document.addEventListener('mousemove',function(e){mx=e.clientX;my=e.clientY;});
+  (function tick(){
+    cur.style.left=(mx-5)+'px';cur.style.top=(my-5)+'px';
+    rx+=(mx-rx)*.14;ry+=(my-ry)*.14;
+    ring.style.left=(rx-18)+'px';ring.style.top=(ry-18)+'px';
+    requestAnimationFrame(tick);
+  })();
+  document.querySelectorAll('a,button').forEach(function(el){
+    el.addEventListener('mouseenter',function(){ring.style.width='52px';ring.style.height='52px';});
+    el.addEventListener('mouseleave',function(){ring.style.width='36px';ring.style.height='36px';});
+  });
+
+  /* TOAST */
+  function toast(msg){
+    var t=document.getElementById('toast');
+    t.textContent=msg;t.classList.add('show');
+    setTimeout(function(){t.classList.remove('show');},3000);
+  }
+
+  /* ACTIVE NAV ON SCROLL */
+  var sections=document.querySelectorAll('section[id]');
+  var navLinks=document.querySelectorAll('.nav-links a');
+  window.addEventListener('scroll',function(){
+    var scrollY=window.pageYOffset;
+    sections.forEach(function(sec){
+      var top=sec.offsetTop-120,bottom=top+sec.offsetHeight;
+      if(scrollY>=top&&scrollY<bottom){
+        navLinks.forEach(function(a){a.classList.remove('active');});
+        var active=document.querySelector('.nav-links a[data-s="'+sec.id+'"]');
+        if(active)active.classList.add('active');
+      }
+    });
+    /* SCROLL REVEAL */
+    document.querySelectorAll('.reveal').forEach(function(el){
+      if(el.getBoundingClientRect().top<window.innerHeight-80){
+        el.classList.add('visible');
+      }
+    });
+    /* SKILL BARS */
+    document.querySelectorAll('.sk-fill').forEach(function(bar){
+      if(bar.getBoundingClientRect().top<window.innerHeight-40&&!bar.classList.contains('grow')){
+        var w=bar.getAttribute('data-w');
+        bar.style.width=w+'%';
+        bar.classList.add('grow');
+      }
+    });
+  });
+  /* Trigger on load */
+  window.dispatchEvent(new Event('scroll'));
+
+  /* CONTACT FORM */
+  function sendMsg(){
+    var name=document.getElementById('cf-name').value.trim();
+    var email=document.getElementById('cf-email').value.trim();
+    var subject=document.getElementById('cf-subject').value.trim();
+    var msg=document.getElementById('cf-msg').value.trim();
+    if(!name||!email||!msg){toast('Please fill in Name, Email, and Message.');return;}
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){toast('Please enter a valid email address.');return;}
+    window.location.href='mailto:markdenin2k@gmail.com'
+      +'?subject='+encodeURIComponent(subject||'Portfolio Contact')
+      +'&body='+encodeURIComponent('Name: '+name+'\nEmail: '+email+'\n\n'+msg);
+    toast('Opening your mail client...');
+  }
+
+  /* RESUME DOWNLOAD */
+  function dlResume(){
+    var b64='JVBERi0xLjQKJZOMi54gUmVwb3J0TGFiIEdlbmVyYXRlZCBQREYgZG9jdW1lbnQgKG9wZW5zb3VyY2UpCjEgMCBvYmoKPDwKL0YxIDIgMCBSIC9GMiAzIDAgUiAvRjMgNCAwIFIKPj4KZW5kb2JqCjIgMCBvYmoKPDwKL0Jhc2VGb250IC9IZWx2ZXRpY2EgL0VuY29kaW5nIC9XaW5BbnNpRW5jb2RpbmcgL05hbWUgL0YxIC9TdWJ0eXBlIC9UeXBlMSAvVHlwZSAvRm9udAo+PgplbmRvYmoKMyAwIG9iago8PAovQmFzZUZvbnQgL0hlbHZldGljYS1Cb2xkIC9FbmNvZGluZyAvV2luQW5zaUVuY29kaW5nIC9OYW1lIC9GMiAvU3VidHlwZSAvVHlwZTEgL1R5cGUgL0ZvbnQKPj4KZW5kb2JqCjQgMCBvYmoKPDwKL0Jhc2VGb250IC9IZWx2ZXRpY2EtT2JsaXF1ZSAvRW5jb2RpbmcgL1dpbkFuc2lFbmNvZGluZyAvTmFtZSAvRjMgL1N1YnR5cGUgL1R5cGUxIC9UeXBlIC9Gb250Cj4+CmVuZG9iago1IDAgb2JqCjw8Ci9Db250ZW50cyAxMCAwIFIgL01lZGlhQm94IFsgMCAwIDU5NS4yNzU2IDg0MS44ODk4IF0gL1BhcmVudCA5IDAgUiAvUmVzb3VyY2VzIDw8Ci9Gb250IDEgMCBSIC9Qcm9jU2V0IFsgL1BERiAvVGV4dCAvSW1hZ2VCIC9JbWFnZUMgL0ltYWdlSSBdCj4+IC9Sb3RhdGUgMCAvVHJhbnMgPDwKCj4+IAogIC9UeXBlIC9QYWdlCj4+CmVuZG9iago2IDAgb2JqCjw8Ci9Db250ZW50cyAxMSAwIFIgL01lZGlhQm94IFsgMCAwIDU5NS4yNzU2IDg0MS44ODk4IF0gL1BhcmVudCA5IDAgUiAvUmVzb3VyY2VzIDw8Ci9Gb250IDEgMCBSIC9Qcm9jU2V0IFsgL1BERiAvVGV4dCAvSW1hZ2VCIC9JbWFnZUMgL0ltYWdlSSBdCj4+IC9Sb3RhdGUgMCAvVHJhbnMgPDwKCj4+IAogIC9UeXBlIC9QYWdlCj4+CmVuZG9iago3IDAgb2JqCjw8Ci9QYWdlTW9kZSAvVXNlTm9uZSAvUGFnZXMgOSAwIFIgL1R5cGUgL0NhdGFsb2cKPj4KZW5kb2JqCjggMCBvYmoKPDwKL0F1dGhvciAoXChhbm9ueW1vdXNcKSkgL0NyZWF0aW9uRGF0ZSAoRDoyMDI2MDMxMTA3MjYzOCswMCcwMCcpIC9DcmVhdG9yIChcKHVuc3BlY2lmaWVkXCkpIC9LZXl3b3JkcyAoKSAvTW9kRGF0ZSAoRDoyMDI2MDMxMTA3MjYzOCswMCcwMCcpIC9Qcm9kdWNlciAoUmVwb3J0TGFiIFBERiBMaWJyYXJ5IC0gXChvcGVuc291cmNlXCkpIAogIC9TdWJqZWN0IChcKHVuc3BlY2lmaWVkXCkpIC9UaXRsZSAoXChhbm9ueW1vdXNcKSkgL1RyYXBwZWQgL0ZhbHNlCj4+CmVuZG9iago5IDAgb2JqCjw8Ci9Db3VudCAyIC9LaWRzIFsgNSAwIFIgNiAwIFIgXSAvVHlwZSAvUGFnZXMKPj4KZW5kb2JqCjEwIDAgb2JqCjw8Ci9GaWx0ZXIgWyAvQVNDSUk4NURlY29kZSAvRmxhdGVEZWNvZGUgXSAvTGVuZ3RoIDI2NzYKPj4Kc3RyZWFtCkdhdTBFZ05NPl0nbixnWFM+UnU4LmwiXC1QZ21FSGolRWslPFpGYig0J2Q7ZC1xSGA3JmZiNkVXMmgjdCU3JkZeWiI3TjpOYFNvQyEuZjNBSUoyPiFvWjUiNEI3PD5XZEI9NDBHT0NVVmRwdTNbYTZDdDNNVSFQPV5FN2ElVCYkIXVxRWE9RFlNWD5JXCdyNkFCUWkwK2h1dThhZ2hwY19xVyluKDJbRFJoKElvPWs+Pk5gQT5hY3EqYCRhRztpcC8mK21fQixpKF9zLy8za2NabElcYkghZEReb3JeWDIkXDomXiMvR1BdK1JjaE1lMlliJkk8UXFJbz8lRDohX3FVP2VKKT9kOCJOQnQ4dF5rR08jZC01TClVdT8hM3AiT19zMkpCU0cqZVYnJ1E5ZFRSIz5TQEhoSz5BQWdmb2JLL15QOitGbjssbl8jNClnUlAza2FASlRrXFZddGcmczEoW2ZPQTtVVU9pR0smczRJZS1oWmRFIWhzOXF1aHM2IXArLj0iP04ycnEsb0ErYCorJCl1VWhYZC4rOWZKMydTbylyIV1jdCg7bHJmSTJrQ2FmQEtfMSdhUVVhZThgJzhlOWFuPkIrOy8xaFZXNzFKXGhzVWdGNmRrYktuVWs0NHJwcS9DKjxSNDNmPDptW05LaUltZ0pAIUZqNzEpOV5rOVg2WG9bRDpsNHIhWSJFKis6aGYmbj0/RlcvdE1bOCYwY2w0dDFFOUtCM2I2I10sO2RLTjFEM1lMI1FAKTAiWENPLl1SOVVMUjRUW2pkXkxvWV43RFQ7Z1JIYGopRVgkYj4+I15ecC9aIjhqLFxDP3E3MTQ7cWdbUlFEJ3BJWGxrYk0rM0RLN1ROT2UsKVMyPyYhUlduNms7QW0qLCdbQkgwTU8xOTpGYmtYQ0tUaSlLRzE6YTIzPSZbNSlHK211TERDRnEsUFFmYl89WyZUcDxKWmtVImAyPWFhVlJUYyMqMjAnYWtJLU5LL3AsUj9qTjNAcEwsVz5tLU81Nl9WIllEYFJXTUtKUGRHLHAwNDk2JiVCUjkwdF86YUEpWC4mPVEqbTdIIiFIYTNEMSFkcHRxJ1A+SVpidCQpbF9POUQ2MEA7KGYvW1YocEEqMGcsMmxgaCk/I2E5UGBtNEdtJmBlTyZjYkFbPVRwWS01RGczWjQhMig+WCFIUSdWcTxZV00lZ2RVak1yO2NgN2tvNlJBPE4sRFRsL29ranRuT28rWkpbKW9mK2NXJEBLZVdINWgrMVNsPE0mUDNxUmxrN25FV0chRDotcmlTWiFEMjZFNGopbnNpMUxqQVZvQylnRHFqTFwwTyRNUVhsU0JER2tFZ2pqPlxrXGpFSDJiVTVxLGpuK1MjJDlxUHExUFoiYjBRbzFDc2IqajFUPHRxaThnOTNXUU5aby9wMClycUwiJytMRWxkNDAzc01gQj1GWitMUHFXK0wnPWEvSW1cLD1ITipYNTomVkApOVJBXCVDOSlNMEAxKy1VUF9LZD5uUlZJLEs6VGhkYkNKMnVCMkRBRWUzXCgyb2hLRDwhOWw+bnBKLTRtck4xbzFrUyNMbzlzQiQub200JTwpXSROSDNwV3QqXTk4PUkzYTkpJVpGaXIuPWpFLlosOiRCXkg0ZS9dWVVEdVwsbS8sYjBMO3FjVS1YXChLWTk8Y2wnK0RPV0E9N0VYVk9KNGBGK3I/NEk/SE1wOnNhcTtJdDZUbz9gXWplWlduSEUiZyF0RG1yXm8uXDBTJXAmZlY3LlMoUEUwQz5YZV9NZGlCY1ZCNz5eTShTQ2oxMD40VWtNcGhBUlc1I1dbcShvXFBZdSwzLDVnNV87IkExWUViNDJOYWFQdUBgNSNjU2dwXE5IRVQ2TkMlb1oyVmZpb2g+QS5HKihGYSplNzZ1O2JrQFYzYlpCOUpRJnBxQDFAOUk5Mm5hQXMrbyI5NSdcbVU7RVNnMGA5W1RsYlZGIzhTYjBBW2s9PW1FIThldCFuY0dOLG9bY0x0UFk5NlwpbF9TRTg2YVY6XlU1QU9aaSlmakpjZF1va1VeaShTc0NiXDY9TXEjJTA8IycpblVqY2EmRVA6QS9YLiNNQ3BecyVEYEpJaW1mST5pazxOJGBlNVlNR0RDSztQXERvYzhiO1llIkssX2cvKSlgTTBcRFpGZy89Rk8/ZTRzajBOI2U/ZGFTKixVISglRztnZXE5RWJYaSgnZmFpW1hwOXE6bk5hJG4/cHMlJEQtPCxsOTpTUDBzQ2tsPlBcXlMwY3FGTVdAN0JLdFQvL2piYENaJz9gS0QzaCJPTD1UKmgsPEE9ZXJQNGdQait1ZiVmPzBRTlJ1aTdBcm1cTDJNdDRlNTZJTDdjLSEwS2tnLVRsUC5IQls3ZkBSLnE2Wjc7VD9jO3NYZ09eNmUuR0Q/XSVtMUFgKnBORyw4TnFvZ1MqQDs5VzJUPmwxLmBdc2psVEgpLCozLlFGQVM1UEBITjRFZTJCKWpPJVsvLlJGcitsVDZSXjdma1RiY1x1XXMncC4vbFE9U3FKKDFOWFR0MWw0NC06aW5mQzBnYzlcRiZXSCZRZ0N0QjwoOFVJSnRlYyhwRTFHTE11bFA3a1tCKkBqPmdSSCZzXDAhUUBSRSsnczRWKVRcamxdL0ZAXlAjJDNNIXFWN2xTRixtLTw9QGMwdTMpc0xSKGVhQ1pjTWxLKEI/NWZ1cj0maGJtciIvOFRDMz5FTEM9VidbU2MrLStyUj1xTmZESGsyX2BfbCVNL0c4Y0VnNm4wVFNDIUJuYTVYYjBdIScwJiZNPGRLYl9gaiI1W3A7SVpJMWowKHFsOyduJU5Ga1gwMkMiRjRDJE80ZlRcRzIpSyM6TzooQCdzRj1PM0VcJWRBaiclaGpEPHIpIk1ZVTJUL0o6PTJDW2dsPE5ANGlXb1JVTS9EKjktOlllPSdOT1hLJ0ohK19LaVsyRkhpSU43b0oiUSlZXz9ZRlFLQiQrLUowTUJqcSlPWCwvTj5kbU1uKz0rci5PQ2QyKSZgOjAiJGdKbDs6YigvNlRSZkNTXDxoITUwIiJTZD44IV5WUVdEUmc1O0NYYz8lSyJgLExeIT1yUHBMalxPOUI1X3BiPGVVbEgjc18jZE43QjsxMmZ1NUhnXWYmVGAhbk1sL0N1WyFFaDUlXSJoTDQhPlVAMjxkTWlZI29mPWRLWypWPyVXSDFBVnRFbTFBazY3SSZrXDppOlNqbmpMOSlGIW5RS1pZZVY2ZFk5LWIyZDEnTT9ZMEQlT2NpbGhcZk82aHVEbHNBJWdybls7Jz5NVDtsImpVXGJOR0tpVWMpWDpWQE0nMkorJTM4ME5WRmluRkcnT2JscyVqNUxRR1lPVmRFMlJQRGA1MyMlJzA0ayZaRltBbk8zYXBAdGUpW1NBc2BFND5HRDtaSGNyS2E/ODdcWk8iYE9nQXM9Wy4+P2tMXiFRUThlL0ExcTtzNydBYWZxdWxPOC5vPVBNODBVJkUrK2BWQihLajBLUTtTIjtcYXFlNlw5bzUsNHNdNVtddERSXDZPVzZhVV1OckJRRUVlRXV+PmVuZHN0cmVhbQplbmRvYmoKMTEgMCBvYmoKPDwKL0ZpbHRlciBbIC9BU0NJSTg1RGVjb2RlIC9GbGF0ZURlY29kZSBdIC9MZW5ndGggNTgyCj4+CnN0cmVhbQpHYiEjWGgvOF05KHFvKV1jSUtpW2ViJ0ZpXDRqQGdmcCM0c25FdFU0JlZrVDRVK3MpakRhMjhmS0kyWnM8TCNIbllgMWpoVENYKVglK0gkU15JOFVlLXNZWGIwRmtKbE1iIXVZXmYxS3AiMUYsSCcxMDZrKihfJVw6OD5iUEYyTWw+KW1CSSVUa11Yb245RjNrYHNQNjBrRzJ1Z0tKdTtlQFo+YFsscG1KQT0xNT9FX1leMmQ8Rm5oUCdGKGMxOjNSViVAQ1AoRTp1QHImRCFCY2RuZWFlRTdoaHBFRFRjRUBQJ1c4ZzcsbXE1MUMvc0MnKyJyKFVQczQpN1RoKGslVik7WVg3bENVLDxJJCZUNjcyTXJRQ1FERiptI2ZJRk1QPE1rPzombSYlVjM3O2BJMUIiY2tzQj5rLUo4XUkvODM1ck1iKlJ1Ty1INE5LdW1zLTRyV0NnamQ2SVpWa1ZrIUVPRzpnT0FFVjIjIytFX2xkZSslWj1TRzJoN05vQWNaQ1pFbU1CcFFAL0YrTW0kKydQNiRVLD5UZk5HY0IuYEUmOTZbYU8/bmIkV1pMXzlaRDFuQ0k0Wj8kRFgqQXNObToqWSIzNjExa20sVU87T29HYSFmPWFmIWhEYV9bRDFidERaI2FNWTpyXktvJz1KPkNVVkRaLUAsYjpJPGg3I2BVK0tfJjBROjUvVHNJTS5fMispbTl0QkAhPGk3QFFKYGQ4JDE6WjlRb2o8dTBZNlJJaSdybC5SMXM9VGozVFduTFJrfj5lbmRzdHJlYW0KZW5kb2JqCnhyZWYKMCAxMgowMDAwMDAwMDAwIDY1NTM1IGYgCjAwMDAwMDAwNjEgMDAwMDAgbiAKMDAwMDAwMDExMiAwMDAwMCBuIAowMDAwMDAwMjE5IDAwMDAwIG4gCjAwMDAwMDAzMzEgMDAwMDAgbiAKMDAwMDAwMDQ0NiAwMDAwMCBuIAowMDAwMDAwNjUwIDAwMDAwIG4gCjAwMDAwMDA4NTQgMDAwMDAgbiAKMDAwMDAwMDkyMiAwMDAwMCBuIAowMDAwMDAxMjAyIDAwMDAwIG4gCjAwMDAwMDEyNjcgMDAwMDAgbiAKMDAwMDAwNDAzNSAwMDAwMCBuIAp0cmFpbGVyCjw8Ci9JRCAKWzwyYTVmMGU0YTAxYzE2YzQ5ZGNlY2ZmNjYwMWQ4YWVkOT48MmE1ZjBlNGEwMWMxNmM0OWRjZWNmZjY2MDFkOGFlZDk+XQolIFJlcG9ydExhYiBnZW5lcmF0ZWQgUERGIGRvY3VtZW50IC0tIGRpZ2VzdCAob3BlbnNvdXJjZSkKCi9JbmZvIDggMCBSCi9Sb290IDcgMCBSCi9TaXplIDEyCj4+CnN0YXJ0eHJlZgo0NzA4CiUlRU9GCg==';
+    try{
+      var bin=atob(b64),len=bin.length,bytes=new Uint8Array(len);
+      for(var i=0;i<len;i++)bytes[i]=bin.charCodeAt(i);
+      var blob=new Blob([bytes],{type:'application/pdf'});
+      var url=URL.createObjectURL(blob);
+      var a=document.createElement('a');
+      a.href=url;a.download='Mark_Denin_Resume.pdf';
+      document.body.appendChild(a);a.click();
+      document.body.removeChild(a);URL.revokeObjectURL(url);
+      toast('Resume downloaded!');
+    }catch(e){toast('Download failed. Please try again.');}
+  }
+
+  /* CANVAS BACKGROUND */
+  var cv=document.getElementById('bgc'),ctx=cv.getContext('2d'),W,H,pts=[];
+  function rsz(){W=cv.width=window.innerWidth;H=cv.height=window.innerHeight;}
+  window.addEventListener('resize',rsz);rsz();
+  function Pt(){
+    this.x=Math.random()*W;this.y=Math.random()*H;
+    this.vx=(Math.random()-.5)*.65;this.vy=(Math.random()-.5)*.65;
+    this.r=Math.random()*1.5+.4;
+  }
+  Pt.prototype.tick=function(){
+    this.x+=this.vx;this.y+=this.vy;
+    if(this.x<0||this.x>W)this.vx*=-1;
+    if(this.y<0||this.y>H)this.vy*=-1;
+  };
+  for(var i=0;i<65;i++)pts.push(new Pt());
+  (function draw(){
+    ctx.clearRect(0,0,W,H);
+    for(var a=0;a<pts.length;a++){
+      pts[a].tick();
+      ctx.fillStyle='#00f2ea';ctx.beginPath();ctx.arc(pts[a].x,pts[a].y,pts[a].r,0,Math.PI*2);ctx.fill();
+      for(var b=a+1;b<pts.length;b++){
+        var dx=pts[a].x-pts[b].x,dy=pts[a].y-pts[b].y,d=Math.sqrt(dx*dx+dy*dy);
+        if(d<125){
+          ctx.strokeStyle='rgba(0,242,234,'+(0.22*(1-d/125))+')';
+          ctx.lineWidth=.6;ctx.beginPath();ctx.moveTo(pts[a].x,pts[a].y);ctx.lineTo(pts[b].x,pts[b].y);ctx.stroke();
+        }
+      }
+    }
+    requestAnimationFrame(draw);
+  })();
+</script>
+</body>
+</html>
